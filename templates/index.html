@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>- Motor Data -</title>
+</head>
+<body>
+    <form action="{{url_for('bestMotor')}}" method="GET">
+        <input type="text" name="mass" placeholder="peso do seu projeto(M*G*A)">
+        <input type="submit" name="sendmass">
+
+    </form>
+
+    {% if motor %}
+        <p>Motor: {{ motor.name }}</p>
+        <p>Força: {{ motor.force }}</p>
+    {% else %}
+        <p>Nenhum motor encontrado com força suficiente.</p>
+    {% endif %}
+</body>
+</html>
